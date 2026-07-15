@@ -5,8 +5,6 @@ definePageMeta({
   middleware: "guest",
 });
 
-const router = useRouter();
-
 const form = reactive({
   name: "",
   email: "",
@@ -44,7 +42,7 @@ async function submitAuthForm() {
       return;
     }
 
-    await router.push("/dashboard");
+    await navigateTo("/dashboard");
   } catch {
     errorMessage.value = "Something went wrong. Please try again.";
   } finally {

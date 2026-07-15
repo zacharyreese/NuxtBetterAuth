@@ -5,14 +5,13 @@ definePageMeta({
   middleware: "auth",
 });
 
-const router = useRouter();
 const session = authClient.useSession();
 
 async function signOutAndReturnHome() {
   await authClient.signOut({
     fetchOptions: {
-      onSuccess: () => {
-        router.push("/");
+      onSuccess: async () => {
+        await navigateTo("/", { external: true });
       },
     },
   });
@@ -40,6 +39,10 @@ async function signOutAndReturnHome() {
             <dd>{{ session.data.user.name }}</dd>
           </div>
           <div>
+            <dt>Email</dt>
+            <dd>{{ session.data.user.email }}</dd>
+          </div>
+          <div>
             <dt>User ID</dt>
             <dd>{{ session.data.user.id }}</dd>
           </div>
@@ -60,7 +63,7 @@ async function signOutAndReturnHome() {
   color: #e2e8f0;
   display: flex;
   min-height: 100vh;
-  padding: 2rem;
+  /* padding: 2rem; */
 }
 
 .dashboard-card {
