@@ -1,10 +1,6 @@
 <script setup lang="ts">
 import { authClient } from "~/composables/auth-client";
 
-definePageMeta({
-  middleware: "guest",
-});
-
 const form = reactive({
   name: "",
   email: "",

@@ -1,20 +1,8 @@
 <script setup lang="ts">
-import { authClient } from "~/composables/auth-client";
-
-definePageMeta({
-  middleware: "auth",
-});
-
-const session = authClient.useSession();
+const { user, loggedIn, ready, signOut } = useUserSession();
 
 async function signOutAndReturnHome() {
-  await authClient.signOut({
-    fetchOptions: {
-      onSuccess: async () => {
-        await navigateTo("/", { external: true });
-      },
-    },
-  });
+  await signOut();
 }
 </script>
 
@@ -24,27 +12,27 @@ async function signOutAndReturnHome() {
       <p class="eyebrow">Redirect page</p>
       <h1>Dashboard</h1>
 
-      <p v-if="session.isPending" class="description">
+      <p v-if="!ready" class="description">
         Loading your session...
       </p>
 
-      <template v-else-if="session.data">
+      <template v-else-if="loggedIn && user">
         <p class="description">
-          You are signed in as <strong>{{ session.data.user.email }}</strong>.
+          You are signed in as <strong>{{ user.email }}</strong>.
         </p>
 
         <dl>
           <div>
             <dt>Name</dt>
-            <dd>{{ session.data.user.name }}</dd>
+            <dd>{{ user.name }}</dd>
           </div>
           <div>
             <dt>Email</dt>
-            <dd>{{ session.data.user.email }}</dd>
+            <dd>{{ user.email }}</dd>
           </div>
           <div>
             <dt>User ID</dt>
-            <dd>{{ session.data.user.id }}</dd>
+            <dd>{{ user.id }}</dd>
           </div>
         </dl>
 
