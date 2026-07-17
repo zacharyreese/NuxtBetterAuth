@@ -1,72 +1,45 @@
 <script setup lang="ts">
-import { authClient } from "~/composables/auth-client";
-
 const form = reactive({
-  name: "",
   email: "",
   password: "",
 });
 
-const mode = ref<"sign-in" | "sign-up">("sign-in");
-const isSubmitting = ref(false);
+const signInEmail = useSignIn("email");
 const errorMessage = ref("");
 
-const title = computed(() => (mode.value === "sign-in" ? "Sign in" : "Create account"));
-const buttonLabel = computed(() => (mode.value === "sign-in" ? "Sign in" : "Sign up"));
+const buttonLabel = "Sign In";
+const isSubmitting = computed(
+  () =>
+    signInEmail.status.value === "pending"
+);
 
 async function submitAuthForm() {
   errorMessage.value = "";
-  isSubmitting.value = true;
 
-  const payload = {
+  await signInEmail.execute({
     email: form.email,
     password: form.password,
-    callbackURL: "/dashboard",
-  };
+  });
 
-  try {
-    const response =
-      mode.value === "sign-in"
-        ? await authClient.signIn.email(payload)
-        : await authClient.signUp.email({
-            ...payload,
-            name: form.name,
-          });
-
-    if (response.error) {
-      errorMessage.value = response.error.message ?? "Authentication failed.";
-      return;
-    }
-
-    await navigateTo("/dashboard");
-  } catch {
-    errorMessage.value = "Something went wrong. Please try again.";
-  } finally {
-    isSubmitting.value = false;
+  if (signInEmail.status.value === "error") {
+    errorMessage.value = "Authentication failed.";
   }
+
+  return;
 }
 
-function toggleMode() {
-  errorMessage.value = "";
-  mode.value = mode.value === "sign-in" ? "sign-up" : "sign-in";
-}
 </script>
 
 <template>
   <main class="auth-page">
     <section class="auth-card">
-      <p class="eyebrow">Better Auth</p>
-      <h1>{{ title }}</h1>
+      <p class="eyebrow">Nuxt Better Auth</p>
+      <h1>Sign in</h1>
       <p class="description">
         Use email and password auth, then redirect to the dashboard after a successful session.
       </p>
 
       <form class="auth-form" @submit.prevent="submitAuthForm">
-        <label v-if="mode === 'sign-up'">
-          Name
-          <input v-model="form.name" type="text" name="name" autocomplete="name" required>
-        </label>
-
         <label>
           Email
           <input v-model="form.email" type="email" name="email" autocomplete="email" required>
@@ -78,7 +51,7 @@ function toggleMode() {
             v-model="form.password"
             type="password"
             name="password"
-            :autocomplete="mode === 'sign-up' ? 'new-password' : 'current-password'"
+            :autocomplete="'current-password'"
             minlength="8"
             required
           >
@@ -91,11 +64,9 @@ function toggleMode() {
         <button type="submit" :disabled="isSubmitting">
           {{ isSubmitting ? "Please wait..." : buttonLabel }}
         </button>
-      </form>
 
-      <button class="mode-button" type="button" @click="toggleMode">
-        {{ mode === "sign-in" ? "Need an account? Sign up" : "Already have an account? Sign in" }}
-      </button>
+        <button @click="navigateTo('/signup')">Sign Up</button>
+      </form>
     </section>
   </main>
 </template>
@@ -103,7 +74,7 @@ function toggleMode() {
 <style scoped>
 .auth-page {
   align-items: center;
-  background: #f8fafc;
+  background: darkblue;
   display: flex;
   min-height: 100vh;
   padding: 2rem;
