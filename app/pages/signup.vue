@@ -9,10 +9,7 @@ const signUpEmail = useSignUp("email");
 const errorMessage = ref("");
 
 const buttonLabel = "Sign Up";
-const isSubmitting = computed(
-  () =>
-    signUpEmail.status.value === "pending"
-);
+const isSubmitting = computed(() => signUpEmail.status.value === "pending");
 
 async function submitAuthForm() {
   errorMessage.value = "";
