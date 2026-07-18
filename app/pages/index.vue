@@ -1,35 +1,3 @@
-<script setup lang="ts">
-const form = reactive({
-  email: "",
-  password: "",
-});
-
-const signInEmail = useSignIn("email");
-const errorMessage = ref("");
-
-const buttonLabel = "Sign In";
-const isSubmitting = computed(
-  () =>
-    signInEmail.status.value === "pending"
-);
-
-async function submitAuthForm() {
-  errorMessage.value = "";
-
-  await signInEmail.execute({
-    email: form.email,
-    password: form.password,
-  });
-
-  if (signInEmail.status.value === "error") {
-    errorMessage.value = "Authentication failed.";
-  }
-
-  return;
-}
-
-</script>
-
 <template>
   <main class="auth-page">
     <section class="auth-card">
@@ -70,6 +38,38 @@ async function submitAuthForm() {
     </section>
   </main>
 </template>
+
+<script setup lang="ts">
+  const form = reactive({
+    email: "",
+    password: "",
+  });
+
+  const signInEmail = useSignIn("email");
+  const errorMessage = ref("");
+
+  const buttonLabel = "Sign In";
+  const isSubmitting = computed(
+    () =>
+      signInEmail.status.value === "pending"
+  );
+
+  async function submitAuthForm() {
+    errorMessage.value = "";
+
+    await signInEmail.execute({
+      email: form.email,
+      password: form.password,
+    });
+
+    if (signInEmail.status.value === "error") {
+      errorMessage.value = "Authentication failed.";
+    }
+
+    return;
+  }
+
+</script>
 
 <style scoped>
 .auth-page {

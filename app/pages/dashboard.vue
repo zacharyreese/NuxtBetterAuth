@@ -1,11 +1,3 @@
-<script setup lang="ts">
-const { user, loggedIn, ready, signOut } = useUserSession();
-
-async function signOutAndReturnHome() {
-  await signOut();
-}
-</script>
-
 <template>
   <main class="dashboard-page">
     <section class="dashboard-card">
@@ -43,6 +35,14 @@ async function signOutAndReturnHome() {
     </section>
   </main>
 </template>
+
+<script setup lang="ts">
+const { user, loggedIn, ready, signOut } = useUserSession();
+
+async function signOutAndReturnHome() {
+  await signOut();
+}
+</script>
 
 <style scoped>
 .dashboard-page {

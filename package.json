@@ -7,20 +7,21 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "start": "node .output/server/index.mjs",
+    "start:deploy": "bun run db:migrate && bun run start"
   },
   "dependencies": {
-    "@onmax/nuxt-better-auth": "0.0.4",
-    "better-auth": "^1.6.20",
+    "@onmax/nuxt-better-auth": "^0.0.4",
+    "better-auth": "^1.6.23",
+    "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
-    "nuxt": "^4.4.8",
-    "pg": "^8.22.0",
-    "vue": "^3.5.38",
-    "vue-router": "^5.1.0"
+    "nuxt": "^4.4.8"
   },
   "devDependencies": {
-    "@types/node": "^26.1.0",
-    "@types/pg": "^8.20.0",
-    "drizzle-kit": "^0.31.10"
+    "@types/node": "^26.1.1",
+    "@types/pg": "^8.20.0"
   }
 }

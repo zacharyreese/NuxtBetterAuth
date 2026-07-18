@@ -1,34 +1,3 @@
-<script setup lang="ts">
-const form = reactive({
-  name: "",
-  email: "",
-  password: "",
-});
-
-const signUpEmail = useSignUp("email");
-const errorMessage = ref("");
-
-const buttonLabel = "Sign Up";
-const isSubmitting = computed(() => signUpEmail.status.value === "pending");
-
-async function submitAuthForm() {
-  errorMessage.value = "";
-
-  await signUpEmail.execute({
-    name: form.name,
-    email: form.email,
-    password: form.password,
-  });
-
-  if (signUpEmail.status.value === "error") {
-    errorMessage.value = "Failed to create account.";
-  }
-
-  return;
-}
-
-</script>
-
 <template>
   <main class="auth-page">
     <section class="auth-card">
@@ -74,6 +43,37 @@ async function submitAuthForm() {
     </section>
   </main>
 </template>
+
+<script setup lang="ts">
+const form = reactive({
+  name: "",
+  email: "",
+  password: "",
+});
+
+const signUpEmail = useSignUp("email");
+const errorMessage = ref("");
+
+const buttonLabel = "Sign Up";
+const isSubmitting = computed(() => signUpEmail.status.value === "pending");
+
+async function submitAuthForm() {
+  errorMessage.value = "";
+
+  await signUpEmail.execute({
+    name: form.name,
+    email: form.email,
+    password: form.password,
+  });
+
+  if (signUpEmail.status.value === "error") {
+    errorMessage.value = "Failed to create account.";
+  }
+
+  return;
+}
+
+</script>
 
 <style scoped>
 .auth-page {
