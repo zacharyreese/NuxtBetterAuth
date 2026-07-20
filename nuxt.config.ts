@@ -28,4 +28,11 @@ export default defineNuxtConfig({
     '/': { auth: { only: 'guest', redirectTo: '/dashboard' } },
     '/dashboard': { auth: { only: 'user', redirectTo: '/' } },
   },
+
+  // Include root-level config files in the node tsconfig so they get Node types
+  typescript: {
+    nodeTsConfig: {
+      include: ['../drizzle.config.ts'],
+    },
+  },
 })
