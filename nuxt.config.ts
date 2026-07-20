@@ -10,7 +10,8 @@ export default defineNuxtConfig({
   // Nuxt UI
   css: ['~/assets/css/main.css'],
   ui: {
-    prefix: 'Nuxt'
+    prefix: 'Nuxt',
+    colorMode: false
   },
 
   // Nuxt Better Auth

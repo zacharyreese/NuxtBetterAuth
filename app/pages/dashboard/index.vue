@@ -19,6 +19,15 @@
             <dd>{{ user.name }}</dd>
           </div>
           <div>
+            <NuxtInput v-model="userName" id="name-input" minlength="3" />
+            <NuxtButton 
+            @click="updateName(userName)" 
+            color="primary" 
+            id="name-update-button"
+            trailing-icon="lucide:edit"
+            >Update Name</NuxtButton>
+          </div>
+          <div>
             <dt>Email</dt>
             <dd>{{ user.email }}</dd>
           </div>
@@ -28,7 +37,7 @@
           </div>
         </dl>
 
-        <button type="button" @click="signOutAndReturnHome">
+        <button class="sign-out-button" type="button" @click="signOut()">
           Sign out
         </button>
       </template>
@@ -37,10 +46,18 @@
 </template>
 
 <script setup lang="ts">
-const { user, loggedIn, ready, signOut } = useUserSession();
+const toast = useToast();
 
-async function signOutAndReturnHome() {
-  await signOut();
+const { user, loggedIn, ready, signOut, updateUser } = useUserSession();
+const userName = ref("");
+
+async function updateName(inputName: string) {
+  updateUser({ name: inputName });
+  toast.add({
+    title: "Name updated",
+    description: "Your name has been updated successfully.",
+    color: "success",
+  });
 }
 </script>
 
@@ -179,7 +196,7 @@ dd::before {
   content: "↳ ";
 }
 
-button {
+.sign-out-button {
   background: #ffffff;
   border: 1px solid #fda4af;
   border-radius: 0.375rem;
@@ -192,7 +209,7 @@ button {
   transition: background 150ms ease, box-shadow 150ms ease, transform 150ms ease;
 }
 
-button::before {
+.sign-out-button::before {
   content: "./";
   color: #e11d48;
 }

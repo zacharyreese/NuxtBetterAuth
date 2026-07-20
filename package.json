@@ -24,6 +24,7 @@
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "^1.2.117",
     "@types/node": "^26.1.1",
     "@types/pg": "^8.20.0"
   }
