@@ -29,6 +29,19 @@
           {{ errorMessage }}
         </p>
 
+        <p v-if="verificationNotice" class="notice-message">
+          {{ verificationNotice }}
+        </p>
+
+        <button
+          v-if="needsVerification"
+          type="button"
+          :disabled="isResending"
+          @click="resendVerification"
+        >
+          {{ isResending ? "Sending..." : "Resend verification email" }}
+        </button>
+
         <button type="submit" :disabled="isSubmitting">
           {{ isSubmitting ? "Please wait..." : buttonLabel }}
         </button>
@@ -46,8 +59,12 @@
   });
 
   const signInEmail = useSignIn("email");
+  const authClient = useAuthClient();
   const errorMessage = ref("");
-
+  const needsVerification = ref(false);
+  const verificationNotice = ref("");
+  const isResending = ref(false);
+  
   const buttonLabel = "Sign In";
   const isSubmitting = computed(
     () =>
@@ -56,6 +73,8 @@
 
   async function submitAuthForm() {
     errorMessage.value = "";
+    needsVerification.value = false;
+    verificationNotice.value = "";
 
     await signInEmail.execute({
       email: form.email,
@@ -63,10 +82,32 @@
     });
 
     if (signInEmail.status.value === "error") {
-      errorMessage.value = "Authentication failed.";
+      if (signInEmail.error.value?.code === "EMAIL_NOT_VERIFIED") {
+        needsVerification.value = true;
+        errorMessage.value = "Please verify your email before signing in.";
+      } else {
+        errorMessage.value = "Authentication failed.";
+      }
     }
 
     return;
+  }
+
+  async function resendVerification() {
+    if (!authClient || !form.email) return;
+
+    isResending.value = true;
+    verificationNotice.value = "";
+
+    const { error } = await authClient.sendVerificationEmail({
+      email: form.email,
+      callbackURL: "/dashboard",
+    });
+
+    verificationNotice.value = error
+      ? "Could not send the email. Please try again."
+      : "Verification email sent. Check your inbox.";
+    isResending.value = false;
   }
 
 </script>
@@ -258,6 +299,22 @@ button:disabled {
 
 .error-message::before {
   content: "Error: ";
+  font-weight: 700;
+}
+
+.notice-message {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-left: 3px solid #16a34a;
+  border-radius: 0.375rem;
+  color: #166534;
+  font-size: 0.8rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.notice-message::before {
+  content: "Info: ";
   font-weight: 700;
 }
 
