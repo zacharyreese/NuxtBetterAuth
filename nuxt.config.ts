@@ -26,7 +26,7 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/': { auth: { only: 'guest', redirectTo: '/dashboard' } },
-    '/dashboard': { auth: { only: 'user', redirectTo: '/' } },
+    '/dashboard/**': { auth: { only: 'user', redirectTo: '/' } },
   },
 
   // Include root-level config files in the node tsconfig so they get Node types

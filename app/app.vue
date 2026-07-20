@@ -1,6 +1,8 @@
 <template>
   <NuxtApp>
-    <NuxtRouteAnnouncer />
-    <NuxtPage />
+    <NuxtContainer id="app-container">
+      <NuxtRouteAnnouncer />
+      <NuxtPage />
+    </NuxtContainer>
   </NuxtApp>
 </template>
