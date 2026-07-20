@@ -1,2 +1,11 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/* Main Body Background */
+body {
+  background-color: #f7f9fc;
+  background-image:
+    linear-gradient(#dfe5ee 1px, transparent 1px),
+    linear-gradient(90deg, #dfe5ee 1px, transparent 1px);
+  background-size: 24px 24px;
+}

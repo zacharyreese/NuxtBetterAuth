@@ -115,11 +115,6 @@
 <style scoped>
 .auth-page {
   align-items: center;
-  background-color: #f7f9fc;
-  background-image:
-    linear-gradient(#dfe5ee 1px, transparent 1px),
-    linear-gradient(90deg, #dfe5ee 1px, transparent 1px);
-  background-size: 24px 24px;
   color: #24292f;
   display: flex;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
