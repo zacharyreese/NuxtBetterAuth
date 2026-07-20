@@ -14,11 +14,13 @@
     "start:deploy": "bun run db:migrate && bun run start"
   },
   "dependencies": {
+    "@nuxt/ui": "^4.9.0",
     "@onmax/nuxt-better-auth": "^0.0.4",
     "better-auth": "^1.6.23",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
-    "nuxt": "^4.4.8"
+    "nuxt": "^4.4.8",
+    "tailwindcss": "^4.3.2"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

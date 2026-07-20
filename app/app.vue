@@ -1,12 +1,6 @@
 <template>
-  <div>
+  <NuxtApp>
     <NuxtRouteAnnouncer />
     <NuxtPage />
-  </div>
+  </NuxtApp>
 </template>
-
-<style>
-body {
-  margin: 0;
-}
-</style>

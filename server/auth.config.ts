@@ -1,7 +1,7 @@
 import { defineServerAuth } from '@onmax/nuxt-better-auth/config'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { drizzle } from 'drizzle-orm/node-postgres'
-import * as schema from '../auth-schema'
+import * as schema from './database/schema'
 
 const databaseUrl = process.env.DATABASE_URL
 

@@ -2,7 +2,18 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@onmax/nuxt-better-auth'],
+  modules: [
+    '@onmax/nuxt-better-auth',
+    '@nuxt/ui'
+  ],
+
+  // Nuxt UI
+  css: ['~/assets/css/main.css'],
+  ui: {
+    prefix: 'Nuxt'
+  },
+
+  // Nuxt Better Auth
   auth: {
     redirects: {
       login: '/',
