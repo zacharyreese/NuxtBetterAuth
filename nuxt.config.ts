@@ -16,6 +16,7 @@ export default defineNuxtConfig({
 
   // Nuxt Better Auth
   auth: {
+    serverConfig: 'server/auth/auth.config',
     redirects: {
       login: '/',
       guest: '/dashboard',

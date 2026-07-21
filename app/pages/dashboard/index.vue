@@ -16,16 +16,7 @@
         <dl>
           <div>
             <dt>Name</dt>
-            <dd>{{ user.name }}</dd>
-          </div>
-          <div>
-            <NuxtInput v-model="userName" id="name-input" minlength="3" />
-            <NuxtButton 
-            @click="updateName(userName)" 
-            color="primary" 
-            id="name-update-button"
-            trailing-icon="lucide:edit"
-            >Update Name</NuxtButton>
+            <dd>{{ user.name }} <UserUpdateName /></dd>
           </div>
           <div>
             <dt>Email</dt>
@@ -46,19 +37,9 @@
 </template>
 
 <script setup lang="ts">
-const toast = useToast();
 
-const { user, loggedIn, ready, signOut, updateUser } = useUserSession();
-const userName = ref("");
+const { user, loggedIn, ready, signOut } = useUserSession();
 
-async function updateName(inputName: string) {
-  updateUser({ name: inputName });
-  toast.add({
-    title: "Name updated",
-    description: "Your name has been updated successfully.",
-    color: "success",
-  });
-}
 </script>
 
 <style scoped>
@@ -157,16 +138,16 @@ dl {
   border-radius: 0.5rem;
 }
 
-dl div {
+dl > div {
   background: #f8fafc;
   padding: 1rem;
 }
 
-dl div + div {
+dl > div + div {
   border-top: 1px solid #e2e8f0;
 }
 
-dl div:hover {
+dl > div:hover {
   background: #f1f5f9;
 }
 
