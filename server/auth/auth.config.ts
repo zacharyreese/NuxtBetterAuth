@@ -45,6 +45,12 @@ export default defineServerAuth({
               message: 'Name must contain at least 3 characters.'
             })
           }
+
+          if (name.length > 50) {
+            throw new APIError('BAD_REQUEST', {
+              message: 'Name must contain less than 50 characters.'
+            })
+          }
           
           return { data: { ...data, name } }
         }
