@@ -34,11 +34,15 @@
           {{ errorMessage }}
         </p>
 
+        <p v-if="verificationNotice" class="notice-message">
+          {{ verificationNotice }}
+        </p>
+
         <button type="submit" :disabled="isSubmitting">
           {{ isSubmitting ? "Please wait..." : buttonLabel }}
         </button>
 
-        <button @click="navigateTo('/')">Sign In</button>
+        <button type="button" @click="navigateTo('/')">Sign In</button>
       </form>
     </section>
   </main>
@@ -53,12 +57,14 @@ const form = reactive({
 
 const signUpEmail = useSignUp("email");
 const errorMessage = ref("");
+const verificationNotice = ref("");
 
 const buttonLabel = "Sign Up";
 const isSubmitting = computed(() => signUpEmail.status.value === "pending");
 
 async function submitAuthForm() {
   errorMessage.value = "";
+  verificationNotice.value = "";
 
   await signUpEmail.execute({
     name: form.name,
@@ -68,9 +74,10 @@ async function submitAuthForm() {
 
   if (signUpEmail.status.value === "error") {
     errorMessage.value = "Failed to create account.";
+    return;
   }
 
-  return;
+  verificationNotice.value = "Account created. Please check your email for a verification link before signing in.";
 }
 
 </script>
@@ -263,6 +270,22 @@ button:disabled {
 
 .error-message::before {
   content: "Error: ";
+  font-weight: 700;
+}
+
+.notice-message {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-left: 3px solid #16a34a;
+  border-radius: 0.375rem;
+  color: #166534;
+  font-size: 0.8rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.notice-message::before {
+  content: "Success: ";
   font-weight: 700;
 }
 
